@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management Stok - Aplikasi Kasir</title>
+    <link rel="stylesheet" href="styles/manajemen-stock.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Aplikasi Kasir - Luminox</h1>
+        
+        <div class="nav">
+            <a href="index.html">Kasir</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="manajemen-stock.html">Management Stok</a>
+            <a href="pelanggan.html">Pelanggan</a>
+            <a href="riwayat.html">Riwayat</a>
+        </div>
+
+        <div class="content-grid">
+            <div class="add-product">
+                <h3>Tambah Produk Baru</h3>
+                <div class="form-grid">
+                    <input type="text" id="productName" placeholder="Nama Produk">
+                    <input type="number" id="productPrice" placeholder="Harga (Rp)">
+                    <input type="number" id="productStock" placeholder="Stok">
+                </div>
+                <button class="add-button" onclick="addProduct()">Tambah Produk</button>
+            </div>
+
+            <div class="product-list">
+                <h3>Daftar Produk</h3>
+                <div id="productsTableContainer">
+                    <div class="loading">Memuat data produk...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/manajemen-stock.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Kasir - Luminox</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Aplikasi Kasir - Luminox</h1>
+            
+            <div class="nav">
+                <a href="index.html" class="active">Kasir</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="manajemen-stock.html">Management Stok</a>
+                <a href="pelanggan.html">Pelanggan</a>
+                <a href="riwayat.html">Riwayat</a>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div>
+                <div class="products-grid" id="productsGrid">
+                    <div class="empty-state">
+                        <p>Loading produk...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="customer-section">
+                    <h3>Pilih Pelanggan</h3>
+                    <select class="customer-select" id="customerSelect">
+                        <option value="0">– Pelanggan Umum –</option>
+                    </select>
+                </div>
+
+                <div class="cart-section">
+                    <h3>Keranjang</h3>
+                    <div class="cart-items" id="cartItems">
+                        <div class="empty-cart">Keranjang kosong.</div>
+                    </div>
+                    <div class="cart-total" id="cartTotal" style="display: none;">
+                        Total: <span class="total-amount">Rp 0</span>
+                    </div>
+                </div>
+
+                <div class="payment-section">
+                    <button class="pay-button" id="payButton" disabled>Bayar Sekarang</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Struk -->
+    <div id="receiptModal" class="modal">
+        <div class="modal-content">
+            <div id="receiptContent" class="receipt">
+                <!-- Struk akan diisi oleh JavaScript -->
+            </div>
+            <div class="modal-buttons">
+                <button class="print-btn" onclick="printReceipt()">🖨️ Print Struk</button>
+                <button class="close-btn" onclick="closeReceipt()">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script>
+    // Load navbar
+    fetch('components/navbar.html')
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('navbar-container').innerHTML = data;
+            initializeNavbar();
+        });
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelanggan - Aplikasi Kasir</title>
+    <link rel="stylesheet" href="styles/pelanggan.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Aplikasi Kasir - Luminox</h1>
+        
+        <div class="nav">
+            <a href="index.html">Kasir</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="manajemen-stock.html">Management Stok</a>
+            <a href="pelanggan.html">Pelanggan</a>
+            <a href="riwayat.html">Riwayat</a>
+        </div>
+
+        <div class="content-grid">
+            <div class="add-customer">
+                <h3>Tambah Pelanggan Baru</h3>
+                <div class="form-grid">
+                    <input type="text" id="customerName" placeholder="Nama Pelanggan">
+                    <input type="text" id="customerAddress" placeholder="Alamat">
+                    <input type="text" id="customerPhone" placeholder="Nomor Telepon">
+                </div>
+                <button class="add-button" onclick="addCustomer()">Tambah Pelanggan</button>
+            </div>
+            
+            <div class="customer-list">
+                <div class="table-header">
+                    <h3>Daftar Pelanggan</h3>
+                    <div class="table-controls">
+                        Show  
+                        <select class="entries-select">
+                            <option>10</option>
+                            <option>25</option>
+                            <option>50</option>
+                            <option>100</option>
+                        </select>
+                        entries
+                    </div>
+                </div>
+                
+                <div id="customersTableContainer">
+                    <div class="loading">Memuat data pelanggan...</div>
+                </div>
+                
+                <div class="pagination">
+                    <div class="pagination-info" id="paginationInfo">Showing 0 to 0 of 0 entries</div>
+                    <div class="pagination-buttons">
+                        <button class="page-button" onclick="previousPage()">Previous</button>
+                        <button class="page-button" onclick="nextPage()">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/pelanggan.js"></script>
+</body>
+</html>

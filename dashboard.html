@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Kasir</title>
+    <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Aplikasi Kasir - Luminox</h1>
+            <p class="subtitle">Ringkasan Penjualan dan Transaksi</p>
+        </header>
+        
+        <div class="nav">
+            <a href="index.html">Kasir</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="manajemen-stock.html">Management Stok</a>
+            <a href="pelanggan.html">Pelanggan</a>
+            <a href="riwayat.html">Riwayat</a>
+        </div>
+        
+        <div class="dashboard-grid">
+            <div class="card revenue-card">
+                <p class="card-title">Pendapatan Hari Ini</p>
+                <p class="card-value" id="todayRevenue">Rp 0</p>
+            </div>
+            
+            <div class="card transactions-card">
+                <p class="card-title">Jumlah Transaksi Hari Ini</p>
+                <p class="card-value" id="todayTransactions">0</p>
+            </div>
+            
+            <div class="card new-transactions-card">
+                <p class="card-title">Transaksi Baru (7 Hari)</p>
+                <p class="card-value" id="weeklyTransactions">0</p>
+            </div>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="data-grid">
+            <div class="card sales-section">
+                <h2 class="section-title">Penjualan 7 Hari Terakhir</h2>
+                <div id="weeklySalesContainer">
+                    <div class="loading">Memuat data penjualan...</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="section-title">Statistik Pendapatan</h2>
+                <div id="revenueStatsContainer">
+                    <div class="loading">Memuat statistik pendapatan...</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="card recent-section">
+            <h2 class="section-title">Transaksi Terbaru Hari Ini</h2>
+            <div id="recentTransactionsContainer">
+                <div class="loading">Memuat transaksi terbaru...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

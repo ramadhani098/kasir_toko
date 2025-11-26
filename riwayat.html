@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Transaksi - Aplikasi Kasir</title>
+    <link rel="stylesheet" href="styles/riwayat.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Aplikasi Kasir - Luminox</h1>
+            <p class="subtitle">Aplikasi Kasir - Luminox</p>
+            
+            <div class="nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="index.html">Kasir</a>
+                <a href="manajemen-stock.html">Stok Barang</a>
+                <a href="pelanggan.html">Pelanggan</a>
+                <a href="riwayat.html" class="active">Riwayat</a>
+            </div>
+        </header>
+        
+        <div class="card">
+            <h2 class="section-title">Riwayat Transaksi Penjualan</h2>
+            
+            <div class="filters">
+                <div class="filter-group">
+                    <label class="filter-label">Tanggal Mulai</label>
+                    <input type="date" id="startDate" class="filter-input">
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Tanggal Akhir</label>
+                    <input type="date" id="endDate" class="filter-input">
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Pelanggan</label>
+                    <select id="customerFilter" class="filter-select">
+                        <option value="">Semua Pelanggan</option>
+                    </select>
+                </div>
+                <button class="search-btn" onclick="loadTransactions()">Cari</button>
+            </div>
+            
+            <div id="transactionsTableContainer">
+                <div class="loading">Memuat riwayat transaksi...</div>
+            </div>
+            
+            <div class="pagination">
+                <div class="pagination-info" id="paginationInfo">Halaman 1 dari 1</div>
+                <div class="pagination-controls" id="paginationControls">
+                    <button class="pagination-btn active">1</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail Transaksi -->
+    <div id="detailModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div id="detailContent" class="receipt">
+                <!-- Detail transaksi akan diisi oleh JavaScript -->
+            </div>
+            <div class="modal-buttons">
+                <button class="print-btn" onclick="printDetail()">🖨️ Print</button>
+                <button class="close-btn" onclick="closeDetail()">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/riwayat.js"></script>
+</body>
+</html>
